@@ -297,7 +297,7 @@ export function PresentWorksManager({
       ) : (
         <div className="surface-card rounded-xl overflow-hidden overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#949494] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
+            <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#d6d6d6] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3 font-medium">Work</th>
                 <th className="px-4 py-3 font-medium">Category</th>
@@ -308,7 +308,7 @@ export function PresentWorksManager({
             </thead>
             <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
               {filtered.map((w, idx) => (
-                <tr key={w.id} className="hover:bg-[#9b9b9b] dark:hover:bg-slate-900/35">
+                <tr key={w.id} className="hover:bg-[#dcdcdc] dark:hover:bg-slate-900/35">
                   <td className="px-4 py-3 max-w-xs">
                     <p className="font-medium truncate">{w.title}</p>
                     {w.subtitle && <p className="text-[11px] text-slate-500 truncate">{w.subtitle}</p>}

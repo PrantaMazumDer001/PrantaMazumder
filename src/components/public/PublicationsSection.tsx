@@ -191,7 +191,7 @@ export function PublicationsSection({
                 className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'text-white dark:text-slate-950'
-                    : 'bg-[#949494] dark:bg-[#18253d] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-700 hover:bg-[#878787] hover:border-cyan-600/60'
+                    : 'bg-[#d6d6d6] dark:bg-[#18253d] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-700 hover:bg-[#c7c7c7] hover:border-cyan-600/60'
                 }`}
               >
                 {isActive && (
@@ -278,7 +278,7 @@ export function PublicationsSection({
         {/* Initial polished empty state — disappears automatically once papers are published */}
         {publications.length === 0 ? (
           <div className="mt-8 surface-card rounded-2xl px-6 py-16 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#949494] dark:bg-slate-800/80 text-cyan-700 dark:text-cyan-400 flex items-center justify-center mx-auto mb-5">
+            <div className="w-14 h-14 rounded-2xl bg-[#d6d6d6] dark:bg-slate-800/80 text-cyan-700 dark:text-cyan-400 flex items-center justify-center mx-auto mb-5">
               <BookMarked className="w-7 h-7" strokeWidth={1.5} />
             </div>
             <h3 className="font-display text-2xl font-semibold text-slate-900 dark:text-slate-50">
@@ -309,7 +309,7 @@ export function PublicationsSection({
                   <SpotlightCard className="surface-card rounded-2xl p-6 hover:border-cyan-500/60 transition-colors">
                     <div className="relative z-20">
                   {sanitizeUrl(pub.coverImageUrl) && (
-                    <ScrollAperture className="mb-4 aspect-[16/7] w-full rounded-xl bg-[#909090] dark:bg-[#0B1120] border border-slate-700/35 dark:border-slate-800">
+                    <ScrollAperture className="mb-4 aspect-[16/7] w-full rounded-xl bg-[#d5d5d5] dark:bg-[#0B1120] border border-slate-700/35 dark:border-slate-800">
                       <SafeImage
                         src={sanitizeUrl(pub.coverImageUrl)}
                         alt={`${pub.title} cover`}
@@ -481,7 +481,7 @@ export function PublicationsSection({
           {detailPub && citations && (
             <div className="space-y-6 text-sm">
               {sanitizeUrl(detailPub.coverImageUrl) && (
-                <div className="aspect-[16/8] w-full rounded-xl overflow-hidden bg-[#909090] dark:bg-[#0B1120] border border-slate-700/35 dark:border-slate-800">
+                <div className="aspect-[16/8] w-full rounded-xl overflow-hidden bg-[#d5d5d5] dark:bg-[#0B1120] border border-slate-700/35 dark:border-slate-800">
                   <SafeImage
                     src={sanitizeUrl(detailPub.coverImageUrl)}
                     alt={`${detailPub.title} cover`}
@@ -638,7 +638,7 @@ export function PublicationsSection({
               {/* Embedded In-Browser PDF Viewer (only when publisher permits public PDF) */}
               {detailPub.allowPublicPdfDownload && sanitizeUrl(detailPub.pdfUrl) ? (
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-[#979797] dark:bg-slate-900/80 border-b border-slate-400/40 dark:border-slate-800">
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-[#dbdbdb] dark:bg-slate-900/80 border-b border-slate-400/40 dark:border-slate-800">
                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       Document Viewer
                     </span>
@@ -669,7 +669,7 @@ export function PublicationsSection({
                   />
                 </div>
               ) : sanitizeUrl(detailPub.publicationUrl) ? (
-                <div className="p-4 rounded-xl bg-[#979797] dark:bg-slate-900/70 border border-slate-400/40 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-[#dbdbdb] dark:bg-slate-900/70 border border-slate-400/40 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-xs text-slate-600 dark:text-slate-400">
                     Full PDF distribution is restricted to the official publisher page.
                   </p>
@@ -691,7 +691,7 @@ export function PublicationsSection({
                   <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Citation Generator
                   </h4>
-                  <div className="flex items-center gap-1 bg-[#8d8d8d] dark:bg-slate-900 p-1 rounded-lg">
+                  <div className="flex items-center gap-1 bg-[#cccccc] dark:bg-slate-900 p-1 rounded-lg">
                     {(['apa', 'ieee', 'bibtex'] as const).map((fmt) => (
                       <button
                         key={fmt}
@@ -699,7 +699,7 @@ export function PublicationsSection({
                         onClick={() => setCiteTab(fmt)}
                         className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors uppercase cursor-pointer ${
                           citeTab === fmt
-                            ? 'bg-[#a3a3a3] dark:bg-[#172033] text-slate-900 dark:text-slate-50 shadow-sm'
+                            ? 'bg-[#e3e3e3] dark:bg-[#172033] text-slate-900 dark:text-slate-50 shadow-sm'
                             : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
                         }`}
                       >
@@ -718,7 +718,7 @@ export function PublicationsSection({
                   </p>
                 )}
 
-                <pre className="text-xs font-mono leading-relaxed whitespace-pre-wrap break-words bg-[#979797] dark:bg-[#0B1120] border border-slate-400/40 dark:border-slate-800 rounded-lg p-3.5 text-slate-800 dark:text-slate-200">
+                <pre className="text-xs font-mono leading-relaxed whitespace-pre-wrap break-words bg-[#dbdbdb] dark:bg-[#0B1120] border border-slate-400/40 dark:border-slate-800 rounded-lg p-3.5 text-slate-800 dark:text-slate-200">
                   {citations[citeTab] || 'No citation metadata entered yet.'}
                 </pre>
 

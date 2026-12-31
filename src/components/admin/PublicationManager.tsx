@@ -231,7 +231,7 @@ export function PublicationManager({
             className={`px-3 py-1.5 text-xs font-medium rounded-lg capitalize cursor-pointer ${
               filterStatus === st
                 ? 'bg-cyan-600 text-white dark:bg-cyan-400 dark:text-slate-950'
-                : 'bg-[#969696] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-500/40 dark:border-slate-800 hover:bg-[#8b8b8b]'
+                : 'bg-[#d8d8d8] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-500/40 dark:border-slate-800 hover:bg-[#cbcbcb]'
             }`}
           >
             {st} ({st === 'all' ? publications.length : publications.filter((p) => p.status === st).length})
@@ -725,7 +725,7 @@ export function PublicationManager({
                 {previewPub.abstract}
               </p>
             )}
-            <pre className="text-xs font-mono bg-[#979797] dark:bg-[#0B1120] p-3 rounded-lg border border-slate-500/35 dark:border-slate-800 whitespace-pre-wrap">
+            <pre className="text-xs font-mono bg-[#dbdbdb] dark:bg-[#0B1120] p-3 rounded-lg border border-slate-500/35 dark:border-slate-800 whitespace-pre-wrap">
               {generateCitations(previewPub).apa || 'Incomplete metadata — add authors, year, and venue to complete APA citation.'}
             </pre>
           </div>
@@ -761,7 +761,7 @@ export function PublicationManager({
         <div className="surface-card rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#949494] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
+              <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#d6d6d6] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-3 font-medium">Title</th>
                   <th className="px-4 py-3 font-medium">Type</th>
@@ -772,7 +772,7 @@ export function PublicationManager({
               </thead>
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
                 {visibleList.map((pub) => (
-                  <tr key={pub.id} className="hover:bg-[#9b9b9b] dark:hover:bg-slate-900/35">
+                  <tr key={pub.id} className="hover:bg-[#dcdcdc] dark:hover:bg-slate-900/35">
                     <td className="px-4 py-3 max-w-sm">
                       <p className="font-medium text-slate-900 dark:text-slate-100 truncate">{pub.title}</p>
                       {pub.venueName && (

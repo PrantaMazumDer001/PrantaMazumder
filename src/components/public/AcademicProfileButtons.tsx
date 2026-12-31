@@ -72,7 +72,7 @@ export function AcademicProfileButtons({
   const safeGoogleScholar = sanitizeUrl(googleScholarUrl) || GOOGLE_SCHOLAR_URL;
 
   const baseCardCls =
-    'group relative overflow-hidden inline-flex items-center gap-3 px-4 py-2.5 rounded-xl border bg-[#9d9d9d] dark:bg-[#142038]/95 hover:bg-[#8f8f8f] shadow-sm transition-all cursor-pointer select-none';
+    'group relative overflow-hidden inline-flex items-center gap-3 px-4 py-2.5 rounded-xl border bg-[#dfdfdf] dark:bg-[#142038]/95 hover:bg-[#d0d0d0] shadow-sm transition-all cursor-pointer select-none';
 
   const items = [
     {

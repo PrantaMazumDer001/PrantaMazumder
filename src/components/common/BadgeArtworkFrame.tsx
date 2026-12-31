@@ -24,7 +24,7 @@ export function BadgeArtworkFrame({
 }: BadgeArtworkFrameProps) {
   return (
     <div
-      className={`relative overflow-hidden flex items-center justify-center bg-[#929292] dark:bg-[#0B1120] ${className}`}
+      className={`relative overflow-hidden flex items-center justify-center bg-[#d8d8d8] dark:bg-[#0B1120] ${className}`}
     >
       {/* Ambient blurred edge-to-edge fill derived from the artwork itself */}
       <img
@@ -38,7 +38,7 @@ export function BadgeArtworkFrame({
       {/* Balanced subtle scrim so foreground badge pops cleanly on both light and dark themes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#7e7e7e]/30 via-[#929292]/15 to-[#767676]/35 dark:from-slate-950/35 dark:via-slate-900/15 dark:to-slate-950/45"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#cecece]/30 via-[#d8d8d8]/15 to-[#c4c4c4]/35 dark:from-slate-950/35 dark:via-slate-900/15 dark:to-slate-950/45"
       />
       {/* Crisp uncropped centered badge/certificate */}
       <SafeImage

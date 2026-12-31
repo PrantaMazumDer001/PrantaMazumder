@@ -18,7 +18,7 @@ export function SafeImage({ src, alt, className = '', fallbackLabel }: SafeImage
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#9a9a9a] via-[#929292] to-[#8a8a8a] dark:from-[#172033] dark:via-[#111827] dark:to-[#0f1f33] text-[var(--text-muted)] ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#e0e0e0] via-[#d8d8d8] to-[#c9c9c9] dark:from-[#172033] dark:via-[#111827] dark:to-[#0f1f33] text-[var(--text-muted)] ${className}`}
         role="img"
         aria-label={alt}
       >

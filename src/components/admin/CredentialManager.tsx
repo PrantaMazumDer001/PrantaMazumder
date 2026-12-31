@@ -390,7 +390,7 @@ export function CredentialManager({
       ) : (
         <div className="surface-card rounded-xl overflow-hidden overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#949494] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
+            <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#d6d6d6] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3 font-medium">Title</th>
                 <th className="px-4 py-3 font-medium">Issuer</th>
@@ -402,7 +402,7 @@ export function CredentialManager({
             </thead>
             <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
               {filtered.map((c) => (
-                <tr key={c.id} className="hover:bg-[#9b9b9b] dark:hover:bg-slate-900/35">
+                <tr key={c.id} className="hover:bg-[#dcdcdc] dark:hover:bg-slate-900/35">
                   <td className="px-4 py-3 max-w-xs">
                     <p className="font-medium truncate">{c.title}</p>
                     <p className="text-[11px] text-slate-500 truncate">
@@ -417,7 +417,7 @@ export function CredentialManager({
                         <img
                           src={sanitizeUrl(c.imageUrl)!}
                           alt={c.title}
-                          className="w-9 h-9 rounded-md object-contain bg-[#909090] dark:bg-slate-800 border border-slate-700/40 dark:border-slate-700 p-0.5 shrink-0"
+                          className="w-9 h-9 rounded-md object-contain bg-[#d5d5d5] dark:bg-slate-800 border border-slate-700/40 dark:border-slate-700 p-0.5 shrink-0"
                         />
                         <span className="text-emerald-700 dark:text-emerald-400 font-medium">Uploaded</span>
                       </div>

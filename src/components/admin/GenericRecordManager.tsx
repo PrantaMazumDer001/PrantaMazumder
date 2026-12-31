@@ -226,7 +226,7 @@ export function GenericRecordManager<T extends BaseRecord>({
       ) : (
         <div className="surface-card rounded-xl overflow-hidden overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#949494] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
+            <thead className="border-b border-slate-500/35 dark:border-slate-800 bg-[#d6d6d6] dark:bg-slate-900/60 text-xs text-slate-700 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3 font-medium">Title / Name</th>
                 {secondaryField && <th className="px-4 py-3 font-medium">Details</th>}
@@ -237,7 +237,7 @@ export function GenericRecordManager<T extends BaseRecord>({
             </thead>
             <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
               {filteredRecords.map((rec, idx) => (
-                <tr key={rec.id} className="hover:bg-[#9b9b9b] dark:hover:bg-slate-900/35">
+                <tr key={rec.id} className="hover:bg-[#dcdcdc] dark:hover:bg-slate-900/35">
                   <td className="px-4 py-3 font-medium max-w-sm truncate">
                     {String(rec[primaryField] ?? '')}
                   </td>

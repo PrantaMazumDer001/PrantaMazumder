@@ -56,7 +56,7 @@ export function Modal({
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className={`relative z-10 w-full ${maxWidthClass} max-h-[88vh] flex flex-col rounded-2xl surface-modal overflow-hidden`}
           >
-            <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#999999] dark:bg-[#0f192d]/90 border-b border-slate-700/40 dark:border-slate-700/80 shrink-0">
+            <div className="flex items-start justify-between gap-4 px-6 py-4 bg-[#dadada] dark:bg-[#0f192d]/90 border-b border-slate-700/40 dark:border-slate-700/80 shrink-0">
               <div className="min-w-0">
                 <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-50 leading-snug">
                   {title}
@@ -69,7 +69,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="p-2 rounded-lg text-slate-800 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-[#8b8b8b] dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                className="p-2 rounded-lg text-slate-800 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-[#cbcbcb] dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

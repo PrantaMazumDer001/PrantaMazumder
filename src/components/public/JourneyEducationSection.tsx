@@ -87,7 +87,7 @@ function AcademicTimeline({ items }: { items: Education[] }) {
               className={`absolute left-0 top-5 w-8 h-8 rounded-full border-2 flex items-center justify-center shadow-sm ${
                 isRunning
                   ? 'bg-cyan-500/15 border-cyan-500 text-cyan-700 dark:text-cyan-300 shadow-cyan-500/25'
-                  : 'bg-[#9d9d9d] dark:bg-[#0E1729] border-cyan-600/70 text-cyan-700 dark:text-cyan-400'
+                  : 'bg-[#dfdfdf] dark:bg-[#0E1729] border-cyan-600/70 text-cyan-700 dark:text-cyan-400'
               }`}
             >
               <GraduationCap className="w-4 h-4" />
@@ -192,7 +192,7 @@ function ProfessionalTimeline({ items }: { items: Experience[] }) {
           >
             <span
               aria-hidden="true"
-              className="absolute left-0 top-5 w-8 h-8 rounded-full bg-[#9d9d9d] dark:bg-[#0E1729] border-2 border-violet-600/75 text-violet-700 dark:text-violet-400 flex items-center justify-center shadow-sm"
+              className="absolute left-0 top-5 w-8 h-8 rounded-full bg-[#dfdfdf] dark:bg-[#0E1729] border-2 border-violet-600/75 text-violet-700 dark:text-violet-400 flex items-center justify-center shadow-sm"
             >
               <Briefcase className="w-3.5 h-3.5" />
             </span>
@@ -287,7 +287,7 @@ export function JourneyEducationSection({
             <button
               type="button"
               onClick={() => scrollToRef(academicRef)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-600/45 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-cyan-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-600/45 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-cyan-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
             >
               <GraduationCap className="w-4 h-4 text-cyan-700 dark:text-cyan-400" />
               <span>1. Academic Journey</span>
@@ -298,7 +298,7 @@ export function JourneyEducationSection({
             <button
               type="button"
               onClick={() => scrollToRef(professionalRef)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-violet-600/45 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-violet-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-violet-600/45 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-violet-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
             >
               <Briefcase className="w-4 h-4 text-violet-700 dark:text-violet-400" />
               <span>2. Professional Journey</span>
@@ -322,7 +322,7 @@ export function JourneyEducationSection({
               viewport={{ once: false, amount: 0.25 }}
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
-              className="group relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-cyan-600/45 dark:border-cyan-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#8f8f8f] dark:from-[#14223c] dark:via-[#101c33] dark:to-[#0c1629] shadow-[0_12px_32px_-12px_rgba(6,182,212,0.34)] transition-all cursor-pointer"
+              className="group relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-cyan-600/45 dark:border-cyan-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d0d0d0] dark:from-[#14223c] dark:via-[#101c33] dark:to-[#0c1629] shadow-[0_12px_32px_-12px_rgba(6,182,212,0.34)] transition-all cursor-pointer"
             >
               <span
                 aria-hidden="true"
@@ -367,7 +367,7 @@ export function JourneyEducationSection({
               viewport={{ once: false, amount: 0.25 }}
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
-              className="group relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-violet-600/45 dark:border-violet-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#969696] dark:from-[#161e38] dark:via-[#121933] dark:to-[#181636] shadow-[0_12px_32px_-12px_rgba(139,92,246,0.34)] transition-all cursor-pointer"
+              className="group relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-violet-600/45 dark:border-violet-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d8d8d8] dark:from-[#161e38] dark:via-[#121933] dark:to-[#181636] shadow-[0_12px_32px_-12px_rgba(139,92,246,0.34)] transition-all cursor-pointer"
             >
               <span
                 aria-hidden="true"

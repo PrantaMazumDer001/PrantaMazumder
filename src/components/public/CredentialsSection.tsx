@@ -295,7 +295,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
         delay={Math.min((idx % 3) * 0.06, 0.18)}
       >
         <SpotlightCard className="surface-card rounded-2xl flex flex-col h-full hover:border-cyan-500/60 transition-colors">
-          <div className="aspect-[16/10] overflow-hidden border-b border-slate-500/30 dark:border-slate-800 flex items-center justify-center bg-[#929292] dark:bg-[#0B1120]">
+          <div className="aspect-[16/10] overflow-hidden border-b border-slate-500/30 dark:border-slate-800 flex items-center justify-center bg-[#d8d8d8] dark:bg-[#0B1120]">
             {imageUrl ? (
               <BadgeArtworkFrame
                 src={imageUrl}
@@ -403,7 +403,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
               whileHover={prefersReduced ? undefined : { y: -4, scale: 1.03 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               aria-label="Reset badge filters and focus Badges subsection"
-              className="group/badgebox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-cyan-600/45 dark:border-cyan-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#8f8f8f] dark:from-[#14223c] dark:via-[#101c33] dark:to-[#0c1629] shadow-[0_12px_32px_-12px_rgba(6,182,212,0.38)] hover:shadow-[0_16px_40px_-10px_rgba(6,182,212,0.52)] hover:border-cyan-600/80 dark:hover:border-cyan-300/70 transition-all cursor-pointer"
+              className="group/badgebox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-cyan-600/45 dark:border-cyan-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d0d0d0] dark:from-[#14223c] dark:via-[#101c33] dark:to-[#0c1629] shadow-[0_12px_32px_-12px_rgba(6,182,212,0.38)] hover:shadow-[0_16px_40px_-10px_rgba(6,182,212,0.52)] hover:border-cyan-600/80 dark:hover:border-cyan-300/70 transition-all cursor-pointer"
             >
               <span
                 aria-hidden="true"
@@ -442,7 +442,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
                     className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       badgeSource === src.key
                         ? 'bg-cyan-600 dark:bg-cyan-400 text-white dark:text-slate-950'
-                        : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-cyan-600/60'
+                        : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-cyan-600/60'
                     }`}
                   >
                     {src.label}
@@ -508,7 +508,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
                     className={`px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       badgeIssuer === opt.key
                         ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
-                        : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-cyan-600/60'
+                        : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-cyan-600/60'
                     }`}
                   >
                     {opt.label}
@@ -521,7 +521,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
           {/* Badges Grid / Empty state */}
           {badgesList.length === 0 ? (
             <div className="surface-card rounded-2xl p-10 text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#949494] dark:bg-slate-800/80 text-cyan-700 dark:text-cyan-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[#d6d6d6] dark:bg-slate-800/80 text-cyan-700 dark:text-cyan-400 flex items-center justify-center mx-auto mb-4">
                 <Award className="w-6 h-6" strokeWidth={1.6} />
               </div>
               <h4 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -571,7 +571,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
               whileHover={prefersReduced ? undefined : { y: -4, scale: 1.03 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               aria-label="Reset certificate filters and focus Certificates subsection"
-              className="group/certbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-violet-600/45 dark:border-violet-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#969696] dark:from-[#161e38] dark:via-[#121933] dark:to-[#181636] shadow-[0_12px_32px_-12px_rgba(139,92,246,0.36)] hover:shadow-[0_16px_40px_-10px_rgba(139,92,246,0.5)] hover:border-violet-600/80 dark:hover:border-violet-300/70 transition-all cursor-pointer"
+              className="group/certbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-violet-600/45 dark:border-violet-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d8d8d8] dark:from-[#161e38] dark:via-[#121933] dark:to-[#181636] shadow-[0_12px_32px_-12px_rgba(139,92,246,0.36)] hover:shadow-[0_16px_40px_-10px_rgba(139,92,246,0.5)] hover:border-violet-600/80 dark:hover:border-violet-300/70 transition-all cursor-pointer"
             >
               <span
                 aria-hidden="true"
@@ -610,7 +610,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
                     className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       certSource === src.key
                         ? 'bg-violet-600 dark:bg-violet-400 text-white dark:text-slate-950'
-                        : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-violet-600/60'
+                        : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-violet-600/60'
                     }`}
                   >
                     {src.label}
@@ -676,7 +676,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
                     className={`px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       certIssuer === opt.key
                         ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
-                        : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-violet-600/60'
+                        : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-violet-600/60'
                     }`}
                   >
                     {opt.label}
@@ -699,7 +699,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
                     className={`px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       certType === typeOption.key
                         ? 'bg-cyan-600 dark:bg-cyan-400 text-white dark:text-slate-950'
-                        : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-cyan-600/60'
+                        : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-cyan-600/60'
                     }`}
                   >
                     {typeOption.label}
@@ -712,7 +712,7 @@ export function CredentialsSection({ credentials, filters, sectionBios }: Creden
           {/* Certificates Honest Empty State vs Live Grid */}
           {certificatesList.length === 0 ? (
             <div className="surface-card rounded-2xl p-10 text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#949494] dark:bg-slate-800/80 text-violet-700 dark:text-cyan-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[#d6d6d6] dark:bg-slate-800/80 text-violet-700 dark:text-cyan-400 flex items-center justify-center mx-auto mb-4">
                 <FileBadge2 className="w-6 h-6" strokeWidth={1.6} />
               </div>
               <h4 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">

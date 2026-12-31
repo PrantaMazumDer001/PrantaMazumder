@@ -39,7 +39,7 @@ function kindBadgeCls(kind: string): string {
   if (kind === 'Badge') {
     return 'border-violet-500/40 bg-violet-500/12 text-violet-700 dark:text-violet-300';
   }
-  return 'border-slate-700/40 dark:border-slate-700 bg-[#949494] dark:bg-slate-800 text-slate-900 dark:text-slate-300';
+  return 'border-slate-700/40 dark:border-slate-700 bg-[#d6d6d6] dark:bg-slate-800 text-slate-900 dark:text-slate-300';
 }
 
 export function CertificatesPage() {
@@ -89,12 +89,12 @@ export function CertificatesPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-400/45 dark:border-slate-800/80 bg-[#979797]/95 dark:bg-[#071021]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-slate-400/45 dark:border-slate-800/80 bg-[#dbdbdb]/95 dark:bg-[#071021]/90 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-400/60 dark:border-slate-700 bg-[#9d9d9d] dark:bg-[#132038] text-xs font-medium text-slate-900 dark:text-slate-100 hover:bg-[#8f8f8f] hover:border-cyan-600/70 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-400/60 dark:border-slate-700 bg-[#dfdfdf] dark:bg-[#132038] text-xs font-medium text-slate-900 dark:text-slate-100 hover:bg-[#d0d0d0] hover:border-cyan-600/70 transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Portfolio</span>
@@ -112,7 +112,7 @@ export function CertificatesPage() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-400/60 dark:border-slate-700 bg-[#9d9d9d] dark:bg-[#132038] hover:bg-[#8f8f8f] hover:border-cyan-600/70 transition-colors cursor-pointer"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-400/60 dark:border-slate-700 bg-[#dfdfdf] dark:bg-[#132038] hover:bg-[#d0d0d0] hover:border-cyan-600/70 transition-colors cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -126,7 +126,7 @@ export function CertificatesPage() {
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-3xl border border-slate-400/50 dark:border-slate-700/75 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#8f8f8f] dark:from-[#0E1729] dark:via-[#111B30] dark:to-[#171636] p-7 sm:p-10 shadow-lg relative overflow-hidden"
+          className="rounded-3xl border border-slate-400/50 dark:border-slate-700/75 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d0d0d0] dark:from-[#0E1729] dark:via-[#111B30] dark:to-[#171636] p-7 sm:p-10 shadow-lg relative overflow-hidden"
         >
           <div
             aria-hidden="true"
@@ -152,7 +152,7 @@ export function CertificatesPage() {
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <div className="rounded-2xl border border-slate-400/50 dark:border-slate-700 bg-[#949494]/95 dark:bg-[#0c1629]/90 px-5 py-3 text-center">
+              <div className="rounded-2xl border border-slate-400/50 dark:border-slate-700 bg-[#d6d6d6]/95 dark:bg-[#0c1629]/90 px-5 py-3 text-center">
                 <p className="font-display text-2xl font-bold tabular-nums text-cyan-700 dark:text-cyan-300">
                   {manualCredentials.length}
                 </p>
@@ -188,7 +188,7 @@ export function CertificatesPage() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     selected
                       ? 'bg-cyan-600 dark:bg-cyan-400 text-white dark:text-slate-950'
-                      : 'bg-[#949494] dark:bg-[#142038] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-700 hover:bg-[#878787] hover:border-cyan-600/70'
+                      : 'bg-[#d6d6d6] dark:bg-[#142038] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-700 hover:bg-[#c7c7c7] hover:border-cyan-600/70'
                   }`}
                 >
                   {iss}
@@ -236,7 +236,7 @@ export function CertificatesPage() {
                   <button
                     type="button"
                     onClick={() => setActive(cred)}
-                    className="relative aspect-[16/10] w-full bg-[#929292] dark:from-[#0c1629] dark:to-[#13223b] dark:bg-gradient-to-br flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-500/30 dark:border-slate-800/80"
+                    className="relative aspect-[16/10] w-full bg-[#d8d8d8] dark:from-[#0c1629] dark:to-[#13223b] dark:bg-gradient-to-br flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-500/30 dark:border-slate-800/80"
                   >
                     {imgUrl ? (
                       <BadgeArtworkFrame

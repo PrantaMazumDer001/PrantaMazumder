@@ -172,7 +172,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={() => scrollTo('research')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg border border-slate-400/60 dark:border-slate-700 bg-[#9d9d9d] dark:bg-[#172033] text-slate-900 dark:text-slate-100 hover:bg-[#8f8f8f] dark:hover:bg-[#1e2a42] hover:border-cyan-600/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg border border-slate-400/60 dark:border-slate-700 bg-[#dfdfdf] dark:bg-[#172033] text-slate-900 dark:text-slate-100 hover:bg-[#d0d0d0] dark:hover:bg-[#1e2a42] hover:border-cyan-600/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>View Research</span>
@@ -191,7 +191,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                 whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-cyan-600/75 dark:hover:border-cyan-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-cyan-500/15 transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-cyan-600/75 dark:hover:border-cyan-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-cyan-500/15 transition-colors cursor-pointer"
               >
                 <span className="w-7 h-7 rounded-lg bg-cyan-500/12 dark:bg-cyan-400/15 border border-cyan-500/20 flex items-center justify-center text-cyan-700 dark:text-cyan-300 shrink-0 group-hover:scale-105 transition-transform">
                   <Download className="w-3.5 h-3.5" strokeWidth={2} />
@@ -209,7 +209,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                  className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-violet-600/75 dark:hover:border-violet-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-violet-500/15 transition-colors"
+                  className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-violet-600/75 dark:hover:border-violet-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-violet-500/15 transition-colors"
                 >
                   <span className="w-7 h-7 rounded-lg bg-violet-500/12 dark:bg-violet-400/15 border border-violet-500/20 flex items-center justify-center text-violet-700 dark:text-violet-300 shrink-0 group-hover:scale-105 transition-transform">
                     <Github className="w-3.5 h-3.5" strokeWidth={2} />
@@ -225,7 +225,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                  className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-violet-600/75 dark:hover:border-violet-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-violet-500/15 transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-violet-600/75 dark:hover:border-violet-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-violet-500/15 transition-colors cursor-pointer"
                 >
                   <span className="w-7 h-7 rounded-lg bg-violet-500/12 dark:bg-violet-400/15 border border-violet-500/20 flex items-center justify-center text-violet-700 dark:text-violet-300 shrink-0 group-hover:scale-105 transition-transform">
                     <Github className="w-3.5 h-3.5" strokeWidth={2} />
@@ -242,7 +242,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                 whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-sky-600/75 dark:hover:border-sky-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-sky-500/15 transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-400/60 dark:border-slate-700/85 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-sky-600/75 dark:hover:border-sky-400/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-md hover:shadow-sky-500/15 transition-colors cursor-pointer"
               >
                 <span className="w-7 h-7 rounded-lg bg-sky-500/12 dark:bg-sky-400/15 border border-sky-500/20 flex items-center justify-center text-sky-700 dark:text-sky-300 shrink-0 group-hover:scale-105 transition-transform">
                   <Mail className="w-3.5 h-3.5" strokeWidth={2} />

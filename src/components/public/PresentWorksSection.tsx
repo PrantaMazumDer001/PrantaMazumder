@@ -193,7 +193,7 @@ export function PresentWorksSection({
                 className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'text-white dark:text-slate-950'
-                    : 'bg-[#949494] dark:bg-[#18253d] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-700 hover:bg-[#878787] hover:border-cyan-600/60'
+                    : 'bg-[#d6d6d6] dark:bg-[#18253d] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-700 hover:bg-[#c7c7c7] hover:border-cyan-600/60'
                 }`}
               >
                 {active && (
@@ -282,7 +282,7 @@ export function PresentWorksSection({
                           <span>Progress</span>
                           <span>{Math.min(100, Math.max(0, work.progressPercentage))}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-[#8d8d8d] dark:bg-slate-800 overflow-hidden">
+                        <div className="h-1.5 rounded-full bg-[#cccccc] dark:bg-slate-800 overflow-hidden">
                           <div
                             className="h-full bg-cyan-600 dark:bg-cyan-400 rounded-full"
                             style={{ width: `${Math.min(100, Math.max(0, work.progressPercentage))}%` }}
@@ -480,7 +480,7 @@ export function PresentWorksSection({
                   <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
                     Mathematical Formulation &amp; Notes
                   </h4>
-                  <pre className="p-3 rounded-lg bg-[#949494] dark:bg-[#0B1120] border border-slate-700/35 dark:border-slate-800 text-xs font-mono whitespace-pre-wrap overflow-x-auto text-slate-900 dark:text-slate-200">
+                  <pre className="p-3 rounded-lg bg-[#d6d6d6] dark:bg-[#0B1120] border border-slate-700/35 dark:border-slate-800 text-xs font-mono whitespace-pre-wrap overflow-x-auto text-slate-900 dark:text-slate-200">
                     {activeWork.mathematicalFormulation}
                   </pre>
                 </div>

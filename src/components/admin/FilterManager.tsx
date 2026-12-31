@@ -211,7 +211,7 @@ function FilterListEditor({
           No active filters in this group. Add a filter above to display it on the public website.
         </div>
       ) : (
-        <div className="divide-y divide-slate-500/30 dark:divide-slate-800/80 rounded-xl border border-slate-500/35 dark:border-slate-800 bg-[#979797] dark:bg-[#0E1525]/60">
+        <div className="divide-y divide-slate-500/30 dark:divide-slate-800/80 rounded-xl border border-slate-500/35 dark:border-slate-800 bg-[#dbdbdb] dark:bg-[#0E1525]/60">
           {items.map((item, idx) => (
             <div
               key={`${item.key}-${idx}`}
@@ -419,7 +419,7 @@ export function FilterManager({ filters, onSaved }: FilterManagerProps) {
               className={`text-left rounded-xl p-3.5 border transition-all cursor-pointer ${
                 active
                   ? 'border-cyan-500 bg-cyan-500/8 dark:bg-cyan-400/10 shadow-sm'
-                  : 'border-slate-500/35 dark:border-slate-800 bg-[#9d9d9d] dark:bg-[#11192c] hover:border-cyan-600/60'
+                  : 'border-slate-500/35 dark:border-slate-800 bg-[#dfdfdf] dark:bg-[#11192c] hover:border-cyan-600/60'
               }`}
             >
               <div className="flex items-center justify-between gap-2">

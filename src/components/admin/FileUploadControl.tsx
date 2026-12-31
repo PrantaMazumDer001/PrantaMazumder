@@ -126,7 +126,7 @@ export function FileUploadControl({
   return (
     <div className="space-y-2.5">
       {isImagePreviewable && (
-        <div className="flex items-center gap-3 p-2 rounded-lg border border-slate-500/40 dark:border-zinc-800 bg-[#979797] dark:bg-[#14171b]">
+        <div className="flex items-center gap-3 p-2 rounded-lg border border-slate-500/40 dark:border-zinc-800 bg-[#dbdbdb] dark:bg-[#14171b]">
           <div className="w-16 h-16 rounded-lg overflow-hidden bg-zinc-200 dark:bg-zinc-900 shrink-0 border border-zinc-300/60 dark:border-zinc-700/60">
             <SafeImage
               src={safeUrl}
@@ -172,7 +172,7 @@ export function FileUploadControl({
           type="button"
           disabled={busy}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-500/45 dark:border-zinc-700 bg-[#969696] hover:bg-[#8b8b8b] dark:bg-[#1a1e24] text-slate-900 dark:text-zinc-100 hover:border-slate-700 transition-colors cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-500/45 dark:border-zinc-700 bg-[#d8d8d8] hover:bg-[#cbcbcb] dark:bg-[#1a1e24] text-slate-900 dark:text-zinc-100 hover:border-slate-700 transition-colors cursor-pointer disabled:opacity-60"
         >
           {accept === 'pdf' ? <FolderOpen className="w-3.5 h-3.5" /> : <ImagePlus className="w-3.5 h-3.5" />}
           <span>{busy ? 'Processing...' : label}</span>
@@ -208,7 +208,7 @@ export function FileUploadControl({
       </p>
 
       {notice && (
-        <div className="p-2.5 rounded-lg border border-slate-500/40 dark:border-zinc-700 bg-[#949494] dark:bg-zinc-800/70 text-[11px] text-slate-900 dark:text-zinc-200">
+        <div className="p-2.5 rounded-lg border border-slate-500/40 dark:border-zinc-700 bg-[#d6d6d6] dark:bg-zinc-800/70 text-[11px] text-slate-900 dark:text-zinc-200">
           {notice}
         </div>
       )}
@@ -220,7 +220,7 @@ export function FileUploadControl({
       )}
 
       {suggestedPath && (
-        <div className="p-2.5 rounded-lg border border-slate-500/40 dark:border-zinc-700 bg-[#949494] dark:bg-zinc-800/60 text-xs space-y-1">
+        <div className="p-2.5 rounded-lg border border-slate-500/40 dark:border-zinc-700 bg-[#d6d6d6] dark:bg-zinc-800/60 text-xs space-y-1">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] text-zinc-800 dark:text-zinc-200 truncate">
               {suggestedPath}
@@ -241,7 +241,7 @@ export function FileUploadControl({
       )}
 
       {showBundled && hasPickerItems && (
-        <div className="space-y-3 pt-2 rounded-xl border border-slate-500/40 dark:border-zinc-800 p-3 bg-[#979797] dark:bg-[#101318]">
+        <div className="space-y-3 pt-2 rounded-xl border border-slate-500/40 dark:border-zinc-800 p-3 bg-[#dbdbdb] dark:bg-[#101318]">
           {savedPhotos.length > 0 && (
             <div className="space-y-2">
               <p className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
@@ -260,7 +260,7 @@ export function FileUploadControl({
                     className={`rounded-lg border p-1.5 hover:border-zinc-500 transition-colors text-left cursor-pointer ${
                       currentUrl === item.url
                         ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-200/70 dark:bg-zinc-800'
-                        : 'border-slate-500/35 dark:border-zinc-800 bg-[#a3a3a3] dark:bg-[#16191e]'
+                        : 'border-slate-500/35 dark:border-zinc-800 bg-[#e3e3e3] dark:bg-[#16191e]'
                     }`}
                   >
                     <img
@@ -296,7 +296,7 @@ export function FileUploadControl({
                       setShowBundled(false);
                       setNotice(`Selected "${item.name}". Click Save / Publish to apply.`);
                     }}
-                    className="rounded-lg border border-slate-500/35 dark:border-zinc-800 bg-[#a3a3a3] dark:bg-[#16191e] p-1.5 hover:border-slate-700 transition-colors text-left cursor-pointer"
+                    className="rounded-lg border border-slate-500/35 dark:border-zinc-800 bg-[#e3e3e3] dark:bg-[#16191e] p-1.5 hover:border-slate-700 transition-colors text-left cursor-pointer"
                   >
                     <img
                       src={item.url}

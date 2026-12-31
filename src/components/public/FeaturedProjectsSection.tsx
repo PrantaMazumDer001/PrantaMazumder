@@ -531,7 +531,7 @@ export function FeaturedProjectsSection({
               <button
                 type="button"
                 onClick={() => scrollToRef(researchRef)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-violet-600/45 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-violet-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-violet-600/45 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-violet-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
               >
                 <FlaskConical className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                 <span>1. Research Projects</span>
@@ -543,7 +543,7 @@ export function FeaturedProjectsSection({
             <button
               type="button"
               onClick={() => scrollToRef(webDevRef)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-600/45 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-cyan-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-600/45 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-cyan-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
             >
               <Globe className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
               <span>{showResearchProjects ? '2.' : '1.'} Web Development Projects</span>
@@ -554,7 +554,7 @@ export function FeaturedProjectsSection({
             <button
               type="button"
               onClick={() => scrollToRef(otherRef)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-600/45 bg-[#9d9d9d] dark:bg-[#17233a]/90 hover:bg-[#8f8f8f] hover:border-emerald-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-600/45 bg-[#dfdfdf] dark:bg-[#17233a]/90 hover:bg-[#d0d0d0] hover:border-emerald-600 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 shadow-sm transition-colors cursor-pointer"
             >
               <FolderKanban className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>{showResearchProjects ? '3.' : '2.'} Other Projects</span>
@@ -581,7 +581,7 @@ export function FeaturedProjectsSection({
                 whileHover={prefersReduced ? undefined : { y: -4, scale: 1.03 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 aria-label="Focus Research Projects subsection and reset filters"
-                className="group/rpbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-violet-600/45 dark:border-violet-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#969696] dark:from-[#161e38] dark:via-[#121933] dark:to-[#181636] shadow-[0_12px_32px_-12px_rgba(139,92,246,0.36)] hover:shadow-[0_16px_40px_-10px_rgba(139,92,246,0.5)] hover:border-violet-600/80 dark:hover:border-violet-300/70 transition-all cursor-pointer"
+                className="group/rpbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-violet-600/45 dark:border-violet-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d8d8d8] dark:from-[#161e38] dark:via-[#121933] dark:to-[#181636] shadow-[0_12px_32px_-12px_rgba(139,92,246,0.36)] hover:shadow-[0_16px_40px_-10px_rgba(139,92,246,0.5)] hover:border-violet-600/80 dark:hover:border-violet-300/70 transition-all cursor-pointer"
               >
                 <span
                   aria-hidden="true"
@@ -627,7 +627,7 @@ export function FeaturedProjectsSection({
                       className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         researchCategory === cat.key
                           ? 'bg-violet-600 dark:bg-violet-400 text-white dark:text-slate-950'
-                          : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-violet-600/60'
+                          : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-violet-600/60'
                       }`}
                     >
                       {cat.label}
@@ -704,7 +704,7 @@ export function FeaturedProjectsSection({
               whileHover={prefersReduced ? undefined : { y: -4, scale: 1.03 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               aria-label="Focus Web Development Projects subsection and reset filters"
-              className="group/webbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-cyan-600/45 dark:border-cyan-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#8f8f8f] dark:from-[#14223c] dark:via-[#101c33] dark:to-[#0c1629] shadow-[0_12px_32px_-12px_rgba(6,182,212,0.38)] hover:shadow-[0_16px_40px_-10px_rgba(6,182,212,0.52)] hover:border-cyan-600/80 dark:hover:border-cyan-300/70 transition-all cursor-pointer"
+              className="group/webbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-cyan-600/45 dark:border-cyan-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d0d0d0] dark:from-[#14223c] dark:via-[#101c33] dark:to-[#0c1629] shadow-[0_12px_32px_-12px_rgba(6,182,212,0.38)] hover:shadow-[0_16px_40px_-10px_rgba(6,182,212,0.52)] hover:border-cyan-600/80 dark:hover:border-cyan-300/70 transition-all cursor-pointer"
             >
               <span
                 aria-hidden="true"
@@ -814,7 +814,7 @@ export function FeaturedProjectsSection({
               whileHover={prefersReduced ? undefined : { y: -4, scale: 1.03 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               aria-label="Focus Other Projects subsection and reset filters"
-              className="group/otherbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-emerald-600/45 dark:border-emerald-400/40 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#919191] dark:from-[#122238] dark:via-[#101c31] dark:to-[#0f2433] shadow-[0_12px_32px_-12px_rgba(16,185,129,0.32)] hover:shadow-[0_16px_40px_-10px_rgba(16,185,129,0.46)] hover:border-emerald-600/80 dark:hover:border-emerald-300/70 transition-all cursor-pointer"
+              className="group/otherbox relative overflow-hidden inline-flex items-center gap-3.5 px-7 py-3.5 rounded-2xl border border-emerald-600/45 dark:border-emerald-400/40 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d5d5d5] dark:from-[#122238] dark:via-[#101c31] dark:to-[#0f2433] shadow-[0_12px_32px_-12px_rgba(16,185,129,0.32)] hover:shadow-[0_16px_40px_-10px_rgba(16,185,129,0.46)] hover:border-emerald-600/80 dark:hover:border-emerald-300/70 transition-all cursor-pointer"
             >
               <span
                 aria-hidden="true"
@@ -852,7 +852,7 @@ export function FeaturedProjectsSection({
                       className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         otherCategory === cat.key
                           ? 'bg-emerald-600 dark:bg-emerald-400 text-white dark:text-slate-950'
-                          : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-emerald-600/60'
+                          : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-emerald-600/60'
                       }`}
                     >
                       {cat.label}

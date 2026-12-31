@@ -533,7 +533,7 @@ export function ContactFooterSection({
 
                     <a
                       href={buildMailtoHref()}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-500/45 dark:border-slate-700 bg-[#969696] hover:bg-[#8b8b8b] dark:bg-transparent text-slate-900 dark:text-slate-100 hover:border-cyan-600/70 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-500/45 dark:border-slate-700 bg-[#d8d8d8] hover:bg-[#cbcbcb] dark:bg-transparent text-slate-900 dark:text-slate-100 hover:border-cyan-600/70 transition-colors"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Email Client</span>

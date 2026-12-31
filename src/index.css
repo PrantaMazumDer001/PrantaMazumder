@@ -8,20 +8,20 @@
 }
 
 :root {
-  /* Light mode: previous platinum page background + neutral medium-gray boxes, sidebar, inputs, tables & buttons */
+  /* Light mode: previous platinum page background + neutral light-gray boxes, sidebar, inputs, tables, headers & buttons */
   --bg-primary: #d1d7e0;
   --bg-secondary: #c6cdd8;
-  --bg-card: #a3a3a3;
-  --bg-card-subtle: #989898;
-  --bg-input: #9a9a9a;
-  --bg-modal: #a5a5a5;
+  --bg-card: #e3e3e3;
+  --bg-card-subtle: #dadada;
+  --bg-input: #e0e0e0;
+  --bg-modal: #e6e6e6;
   --surface-chrome: #1e293b;
   --bg-footer: var(--surface-chrome);
-  --bg-elevated: #8f8f8f;
+  --bg-elevated: #d0d0d0;
 
-  --text-primary: #0b111d;
-  --text-secondary: #162030;
-  --text-muted: #253040;
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
 
   --accent-primary: #0891b2;
   --accent-primary-hover: #0e7490;
@@ -29,17 +29,17 @@
   --accent-secondary: #7c3aed;
   --accent-sky: #0284c7;
 
-  --border-subtle: rgba(15, 23, 42, 0.28);
-  --border-strong: rgba(15, 23, 42, 0.42);
-  --border-input: rgba(15, 23, 42, 0.42);
+  --border-subtle: rgba(15, 23, 42, 0.16);
+  --border-strong: rgba(15, 23, 42, 0.28);
+  --border-input: rgba(15, 23, 42, 0.24);
 
   --glass-bg: var(--surface-chrome);
   --glass-bg-top: var(--surface-chrome);
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 2px 6px rgba(15, 23, 42, 0.16), 0 12px 26px -14px rgba(15, 23, 42, 0.28);
-  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 6px 14px rgba(15, 23, 42, 0.2), 0 22px 40px -14px rgba(15, 23, 42, 0.34);
-  --shadow-header: 0 1px 0 rgba(15, 23, 42, 0.2), 0 10px 24px -18px rgba(15, 23, 42, 0.36);
-  --shadow-modal: 0 28px 68px -12px rgba(15, 23, 42, 0.46), 0 0 0 1px rgba(15, 23, 42, 0.26);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 2px 6px rgba(15, 23, 42, 0.08), 0 12px 26px -14px rgba(15, 23, 42, 0.18);
+  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 6px 14px rgba(15, 23, 42, 0.12), 0 22px 40px -14px rgba(15, 23, 42, 0.24);
+  --shadow-header: 0 1px 0 rgba(15, 23, 42, 0.14), 0 10px 24px -18px rgba(15, 23, 42, 0.28);
+  --shadow-modal: 0 28px 68px -12px rgba(15, 23, 42, 0.36), 0 0 0 1px rgba(15, 23, 42, 0.16);
 
   /* Previous progressive top-to-bottom light mode platinum background strata */
   --band-hero: linear-gradient(180deg, #dcdfe6 0%, #d3d8e0 100%);
@@ -121,15 +121,15 @@ body {
   letter-spacing: 0.005em;
 }
 
-/* Keep muted text and card dividers crisp on neutral medium-gray light mode */
+/* Keep muted text and card dividers crisp on neutral light-gray light mode */
 :root:not(.dark) .text-slate-500,
 :root:not(.dark) .text-zinc-500 {
-  color: #273244;
+  color: #475569;
 }
 
 :root:not(.dark) .text-slate-600,
 :root:not(.dark) .text-zinc-600 {
-  color: #1b2434;
+  color: #334155;
 }
 
 :root:not(.dark) .border-slate-200,
@@ -137,12 +137,12 @@ body {
 :root:not(.dark) .border-slate-200\/80,
 :root:not(.dark) .border-slate-300,
 :root:not(.dark) .border-slate-300\/80 {
-  border-color: rgba(15, 23, 42, 0.28);
+  border-color: rgba(15, 23, 42, 0.16);
 }
 
 :root:not(.dark) .divide-slate-200\/70 > :not(:last-child),
 :root:not(.dark) .divide-slate-200\/80 > :not(:last-child) {
-  border-color: rgba(15, 23, 42, 0.22);
+  border-color: rgba(15, 23, 42, 0.14);
 }
 
 h1,

@@ -451,7 +451,7 @@ function AdminWorkspace() {
   return (
     <div className="min-h-screen flex bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-500/35 dark:border-slate-800 bg-[#9b9b9b] dark:bg-[#0E1525] h-screen sticky top-0">
+      <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-500/35 dark:border-slate-800 bg-[#dcdcdc] dark:bg-[#0E1525] h-screen sticky top-0">
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
           <span className="font-display font-semibold text-sm tracking-tight truncate">
             Admin Console
@@ -474,7 +474,7 @@ function AdminWorkspace() {
                     className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer text-left ${
                       isActive
                         ? 'bg-cyan-600/12 dark:bg-cyan-400/15 text-cyan-800 dark:text-cyan-300'
-                        : 'text-slate-700 dark:text-slate-400 hover:bg-[#8b8b8b] dark:hover:bg-slate-800/60 hover:text-slate-950 dark:hover:text-slate-100'
+                        : 'text-slate-700 dark:text-slate-400 hover:bg-[#cbcbcb] dark:hover:bg-slate-800/60 hover:text-slate-950 dark:hover:text-slate-100'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
@@ -490,7 +490,7 @@ function AdminWorkspace() {
           <button
             type="button"
             onClick={() => void logout()}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-[#8b8b8b] dark:hover:bg-slate-800 cursor-pointer"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-[#cbcbcb] dark:hover:bg-slate-800 cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -502,7 +502,7 @@ function AdminWorkspace() {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-950/60" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative z-10 w-64 max-w-[85vw] bg-[#9b9b9b] dark:bg-[#0E1525] border-r border-slate-500/35 dark:border-slate-800 flex flex-col h-full">
+          <aside className="relative z-10 w-64 max-w-[85vw] bg-[#dcdcdc] dark:bg-[#0E1525] border-r border-slate-500/35 dark:border-slate-800 flex flex-col h-full">
             <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
               <span className="font-display font-semibold text-sm">Admin Console</span>
               <button type="button" onClick={() => setSidebarOpen(false)} className="p-1.5 cursor-pointer">
@@ -545,7 +545,7 @@ function AdminWorkspace() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 px-4 sm:px-6 border-b border-slate-500/35 dark:border-slate-800 bg-[#969696]/95 dark:bg-[#0B1120]/85 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between gap-4">
+        <header className="h-16 px-4 sm:px-6 border-b border-slate-500/35 dark:border-slate-800 bg-[#d8d8d8]/95 dark:bg-[#0B1120]/85 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

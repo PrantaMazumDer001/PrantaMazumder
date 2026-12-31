@@ -23,7 +23,7 @@ export function AboutSection({ profile }: { profile: ProfileSettings }) {
             className="lg:col-span-4"
           >
             <ScrollFloat offset={22}>
-              <ScrollAperture className="aspect-square max-w-sm rounded-2xl border border-slate-400/60 dark:border-slate-700 bg-[#9d9d9d] dark:bg-[#18253d] shadow-xl">
+              <ScrollAperture className="aspect-square max-w-sm rounded-2xl border border-slate-400/60 dark:border-slate-700 bg-[#dfdfdf] dark:bg-[#18253d] shadow-xl">
                 <SafeImage
                   src={profileImg}
                   alt={`Portrait of ${profile.fullName}`}
@@ -41,7 +41,7 @@ export function AboutSection({ profile }: { profile: ProfileSettings }) {
                     href={sanitizeUrl(profile.googleDeveloperUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-400/60 dark:border-slate-700/80 bg-[#9d9d9d] dark:bg-[#18253d]/90 hover:bg-[#8f8f8f] hover:border-cyan-600/70 dark:hover:border-cyan-400/60 shadow-sm hover:shadow-md hover:shadow-cyan-500/10 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-400/60 dark:border-slate-700/80 bg-[#dfdfdf] dark:bg-[#18253d]/90 hover:bg-[#d0d0d0] hover:border-cyan-600/70 dark:hover:border-cyan-400/60 shadow-sm hover:shadow-md hover:shadow-cyan-500/10 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <span className="w-8 h-8 rounded-lg bg-cyan-500/12 dark:bg-cyan-400/15 border border-cyan-500/20 flex items-center justify-center text-cyan-700 dark:text-cyan-300 shrink-0 group-hover:scale-105 transition-transform">
@@ -59,7 +59,7 @@ export function AboutSection({ profile }: { profile: ProfileSettings }) {
                     href={sanitizeUrl(profile.credlyUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-400/60 dark:border-slate-700/80 bg-[#9d9d9d] dark:bg-[#18253d]/90 hover:bg-[#8f8f8f] hover:border-violet-600/70 dark:hover:border-violet-400/60 shadow-sm hover:shadow-md hover:shadow-violet-500/10 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-400/60 dark:border-slate-700/80 bg-[#dfdfdf] dark:bg-[#18253d]/90 hover:bg-[#d0d0d0] hover:border-violet-600/70 dark:hover:border-violet-400/60 shadow-sm hover:shadow-md hover:shadow-violet-500/10 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <span className="w-8 h-8 rounded-lg bg-violet-500/12 dark:bg-violet-400/15 border border-violet-500/20 flex items-center justify-center text-violet-700 dark:text-violet-300 shrink-0 group-hover:scale-105 transition-transform">
@@ -77,7 +77,7 @@ export function AboutSection({ profile }: { profile: ProfileSettings }) {
                     href={sanitizeUrl(profile.googleSkillsUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-400/60 dark:border-slate-700/80 bg-[#9d9d9d] dark:bg-[#18253d]/90 hover:bg-[#8f8f8f] hover:border-sky-600/70 dark:hover:border-sky-400/60 shadow-sm hover:shadow-md hover:shadow-sky-500/10 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-400/60 dark:border-slate-700/80 bg-[#dfdfdf] dark:bg-[#18253d]/90 hover:bg-[#d0d0d0] hover:border-sky-600/70 dark:hover:border-sky-400/60 shadow-sm hover:shadow-md hover:shadow-sky-500/10 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <span className="w-8 h-8 rounded-lg bg-sky-500/12 dark:bg-sky-400/15 border border-sky-500/20 flex items-center justify-center text-sky-700 dark:text-sky-300 shrink-0 group-hover:scale-105 transition-transform">

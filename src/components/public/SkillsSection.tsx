@@ -89,7 +89,7 @@ function sourceBadgeStyle(source?: SkillSource): string {
   if (source === 'cisco') {
     return 'border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-300';
   }
-  return 'border-slate-400/55 dark:border-slate-700 bg-[#949494] dark:bg-slate-800 text-slate-800 dark:text-slate-300';
+  return 'border-slate-400/55 dark:border-slate-700 bg-[#d6d6d6] dark:bg-slate-800 text-slate-800 dark:text-slate-300';
 }
 
 function categoryIcon(category: string) {
@@ -136,7 +136,7 @@ function MagneticCredentialRow({
           damping: 20,
           delay: inView ? staggerDelay + 0.08 : 0,
         }}
-        className="absolute left-4 sm:left-5 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-3 h-3 rounded-full bg-[#9d9d9d] dark:bg-[#0c1629] border-2 border-cyan-600 dark:border-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.85)]"
+        className="absolute left-4 sm:left-5 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-3 h-3 rounded-full bg-[#dfdfdf] dark:bg-[#0c1629] border-2 border-cyan-600 dark:border-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.85)]"
       />
 
       <motion.div
@@ -161,7 +161,7 @@ function MagneticCredentialRow({
           className="absolute top-1/2 -translate-y-1/2 -left-8 sm:-left-9 h-[2px] w-8 sm:w-9 bg-gradient-to-r from-cyan-400 to-sky-400/70 shadow-[0_0_8px_rgba(34,211,238,0.55)]"
         />
 
-        <div className="group/cred rounded-xl border border-slate-400/55 dark:border-slate-700/85 bg-[#9d9d9d] dark:bg-[#142038] hover:border-cyan-600/75 dark:hover:border-cyan-400/70 px-4 sm:px-5 py-3.5 shadow-sm hover:shadow-lg hover:shadow-cyan-500/12 transition-all duration-200">
+        <div className="group/cred rounded-xl border border-slate-400/55 dark:border-slate-700/85 bg-[#dfdfdf] dark:bg-[#142038] hover:border-cyan-600/75 dark:hover:border-cyan-400/70 px-4 sm:px-5 py-3.5 shadow-sm hover:shadow-lg hover:shadow-cyan-500/12 transition-all duration-200">
           <div className="flex items-start gap-3.5">
             <span className="mt-0.5 w-9 h-9 rounded-lg bg-cyan-500/12 dark:bg-cyan-400/15 border border-cyan-500/20 flex items-center justify-center text-cyan-700 dark:text-cyan-300 shrink-0 group-hover/cred:scale-105 transition-transform">
               <Award className="w-4 h-4" strokeWidth={1.85} />
@@ -182,7 +182,7 @@ function MagneticCredentialRow({
                   href={credUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-400/55 dark:border-slate-700 bg-[#8e8e8e] dark:bg-[#0f1a2f] text-[11px] font-medium text-cyan-800 dark:text-cyan-300 hover:border-cyan-600/70 whitespace-nowrap shrink-0 self-start sm:self-center transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-400/55 dark:border-slate-700 bg-[#cecece] dark:bg-[#0f1a2f] text-[11px] font-medium text-cyan-800 dark:text-cyan-300 hover:border-cyan-600/70 whitespace-nowrap shrink-0 self-start sm:self-center transition-colors"
                 >
                   <span>Verify</span>
                   <ExternalLink className="w-3 h-3" />
@@ -250,7 +250,7 @@ function MagneticProgrammingRow({
           damping: 20,
           delay: inView ? staggerDelay + 0.08 : 0,
         }}
-        className="absolute left-4 sm:left-5 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-3 h-3 rounded-full bg-[#9d9d9d] dark:bg-[#0c1629] border-2 border-violet-600 dark:border-cyan-300 shadow-[0_0_10px_rgba(139,92,246,0.85)]"
+        className="absolute left-4 sm:left-5 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-3 h-3 rounded-full bg-[#dfdfdf] dark:bg-[#0c1629] border-2 border-violet-600 dark:border-cyan-300 shadow-[0_0_10px_rgba(139,92,246,0.85)]"
       />
 
       {/* Card flies in briskly from outside the right edge of the box to snap onto the left wire */}
@@ -280,7 +280,7 @@ function MagneticProgrammingRow({
         <button
           type="button"
           onClick={() => onSelect(skill)}
-          className="group/prog w-full text-left rounded-xl border border-slate-400/55 dark:border-slate-700/85 bg-[#9d9d9d] dark:bg-[#142038] hover:border-violet-600/75 dark:hover:border-cyan-400/70 px-4 sm:px-5 py-3.5 shadow-sm hover:shadow-lg hover:shadow-violet-500/12 transition-all duration-200 cursor-pointer"
+          className="group/prog w-full text-left rounded-xl border border-slate-400/55 dark:border-slate-700/85 bg-[#dfdfdf] dark:bg-[#142038] hover:border-violet-600/75 dark:hover:border-cyan-400/70 px-4 sm:px-5 py-3.5 shadow-sm hover:shadow-lg hover:shadow-violet-500/12 transition-all duration-200 cursor-pointer"
         >
           <div className="flex items-start gap-3.5">
             <span className="mt-0.5 w-9 h-9 rounded-lg bg-violet-500/12 dark:bg-violet-400/15 border border-violet-500/20 flex items-center justify-center text-violet-700 dark:text-violet-300 shrink-0 group-hover/prog:scale-105 transition-transform">
@@ -549,7 +549,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
           viewport={{ once: false, amount: 0.05 }}
           transition={{ type: 'spring', stiffness: 175, damping: 22 }}
         >
-          <SpotlightCard className="rounded-2xl border border-slate-400/55 dark:border-slate-500/30 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#8f8f8f] dark:from-[#0E1729] dark:via-[#111B30] dark:to-[#171636] p-6 sm:p-8 lg:p-10 shadow-lg">
+          <SpotlightCard className="rounded-2xl border border-slate-400/55 dark:border-slate-500/30 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d0d0d0] dark:from-[#0E1729] dark:via-[#111B30] dark:to-[#171636] p-6 sm:p-8 lg:p-10 shadow-lg">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-500/10 dark:bg-cyan-400/12 blur-3xl"
@@ -604,7 +604,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
                     href={credlySkillsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-slate-400/60 dark:border-slate-600/80 bg-[#9d9d9d] dark:bg-[#18253d]/90 hover:bg-[#8f8f8f] text-cyan-800 dark:text-cyan-300 hover:border-cyan-600/70 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-slate-400/60 dark:border-slate-600/80 bg-[#dfdfdf] dark:bg-[#18253d]/90 hover:bg-[#d0d0d0] text-cyan-800 dark:text-cyan-300 hover:border-cyan-600/70 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
                   >
                     <Atom className="w-3.5 h-3.5" />
                     <span>Credly Skills Inventory</span>
@@ -614,7 +614,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
               </div>
 
               {/* Magnetic Related Quantum & Cryptography Credentials Box */}
-              <div className="rounded-2xl border border-slate-400/50 dark:border-slate-700/80 bg-[#8d8d8d]/80 dark:bg-[#091224]/75 p-5 sm:p-7 overflow-hidden">
+              <div className="rounded-2xl border border-slate-400/50 dark:border-slate-700/80 bg-[#cccccc]/80 dark:bg-[#091224]/75 p-5 sm:p-7 overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                   <div className="flex items-center gap-2.5">
                     <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500 to-violet-500 text-white flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.4)]">
@@ -685,7 +685,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-cyan-600 dark:bg-cyan-400 text-white dark:text-slate-950'
-                    : 'bg-[#949494] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#878787] hover:border-cyan-600/60'
+                    : 'bg-[#d6d6d6] dark:bg-[#172033] text-slate-800 dark:text-slate-300 border border-slate-400/55 dark:border-slate-800 hover:bg-[#c7c7c7] hover:border-cyan-600/60'
                 }`}
               >
                 {cat}
@@ -793,7 +793,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
                     >
                       <Icon className="w-5 h-5" strokeWidth={1.9} />
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-400/50 dark:border-slate-700/80 bg-[#949494]/95 dark:bg-[#0c1629]/90 text-[10px] font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-400/50 dark:border-slate-700/80 bg-[#d6d6d6]/95 dark:bg-[#0c1629]/90 text-[10px] font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
                       <span className={`w-1.5 h-1.5 rounded-full ${btn.dotCls} animate-pulse`} />
                       <span>{btn.badgeText}</span>
                     </span>
@@ -820,7 +820,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
                 </>
               );
 
-              const cardClasses = `group/ver relative overflow-hidden rounded-2xl border ${btn.borderCls} bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#8f8f8f] dark:from-[#132038] dark:via-[#101c31] dark:to-[#0c1526] p-5 sm:p-6 shadow-md ${btn.glowCls} transition-all duration-300 flex flex-col justify-between gap-4 h-full`;
+              const cardClasses = `group/ver relative overflow-hidden rounded-2xl border ${btn.borderCls} bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d0d0d0] dark:from-[#132038] dark:via-[#101c31] dark:to-[#0c1526] p-5 sm:p-6 shadow-md ${btn.glowCls} transition-all duration-300 flex flex-col justify-between gap-4 h-full`;
 
               return (
                 <motion.div
@@ -857,7 +857,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
 
         {/* Dedicated Programming & Development Magnetic Wire Section */}
         {programmingSkills.length > 0 && (
-          <SpotlightCard className="rounded-2xl border border-slate-400/55 dark:border-slate-500/30 bg-gradient-to-br from-[#a3a3a3] via-[#9b9b9b] to-[#969696] dark:from-[#0E1729] dark:via-[#111B30] dark:to-[#171636] p-6 sm:p-8 lg:p-10 shadow-lg">
+          <SpotlightCard className="rounded-2xl border border-slate-400/55 dark:border-slate-500/30 bg-gradient-to-br from-[#e3e3e3] via-[#dcdcdc] to-[#d8d8d8] dark:from-[#0E1729] dark:via-[#111B30] dark:to-[#171636] p-6 sm:p-8 lg:p-10 shadow-lg">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-violet-500/10 dark:bg-violet-500/14 blur-3xl"
@@ -884,7 +884,7 @@ export function SkillsSection({ skills, credentials, projects, profile }: Skills
               </div>
 
               {/* Left-side magnetic wire + every language flying in from the right */}
-              <div className="rounded-2xl border border-slate-400/50 dark:border-slate-700/80 bg-[#8d8d8d]/80 dark:bg-[#091224]/75 p-5 sm:p-7 overflow-hidden">
+              <div className="rounded-2xl border border-slate-400/50 dark:border-slate-700/80 bg-[#cccccc]/80 dark:bg-[#091224]/75 p-5 sm:p-7 overflow-hidden">
                 <div className="relative py-2">
                   <div
                     aria-hidden="true"
