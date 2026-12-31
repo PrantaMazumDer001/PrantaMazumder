@@ -1,11 +1,15 @@
 import { ArrowLeft, Lock, LogOut, ShieldAlert } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { ADMIN_OWNER_EMAIL } from '../../firebase';
 
 export function AdminAuthGate({ children }: { children: ReactNode }) {
   const { user, authReady, isAdmin, authError, signInWithGoogle, logout } = useAuth();
+
+  useEffect(() => {
+    document.title = 'Pranta Mazumder';
+  }, []);
 
   if (!authReady) {
     return (
@@ -24,7 +28,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="font-display text-xl font-semibold">Private Admin Portal</h1>
+              <h1 className="font-display text-xl font-semibold">Pranta Mazumder</h1>
               <p className="text-xs text-[var(--text-secondary)]">Authorized portfolio owner access only</p>
             </div>
           </div>

@@ -448,13 +448,17 @@ function AdminWorkspace() {
     { label: 'Unread Messages', value: messages.filter((m) => m.status === 'new').length },
   ];
 
+  useEffect(() => {
+    document.title = 'Pranta Mazumder';
+  }, []);
+
   return (
     <div className="min-h-screen flex bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-500/35 dark:border-slate-800 bg-[#dcdcdc] dark:bg-[#0E1525] h-screen sticky top-0">
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
           <span className="font-display font-semibold text-sm tracking-tight truncate">
-            Admin Console
+            Pranta Mazumder
           </span>
         </div>
         <nav className="flex-1 overflow-y-auto p-3 space-y-4">
@@ -504,7 +508,7 @@ function AdminWorkspace() {
           <div className="fixed inset-0 bg-slate-950/60" onClick={() => setSidebarOpen(false)} />
           <aside className="relative z-10 w-64 max-w-[85vw] bg-[#dcdcdc] dark:bg-[#0E1525] border-r border-slate-500/35 dark:border-slate-800 flex flex-col h-full">
             <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
-              <span className="font-display font-semibold text-sm">Admin Console</span>
+              <span className="font-display font-semibold text-sm">Pranta Mazumder</span>
               <button type="button" onClick={() => setSidebarOpen(false)} className="p-1.5 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
@@ -556,7 +560,7 @@ function AdminWorkspace() {
               <Menu className="w-4 h-4" />
             </button>
             <p className="text-sm font-medium truncate">
-              <span className="text-slate-500">Admin / </span>
+              <span className="text-slate-500">Pranta Mazumder / </span>
               <span>{activeLabel}</span>
             </p>
           </div>
