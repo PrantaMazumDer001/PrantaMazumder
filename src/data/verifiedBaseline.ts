@@ -196,7 +196,7 @@ export const DEFAULT_SECTION_BIOS: SectionBiosSettings = {
 };
 
 export const DEFAULT_SEO: SeoSettings = {
-  siteTitle: 'Pranta Mazumder — DevSecOps & Cybersecurity Researcher',
+  siteTitle: 'Pranta Mazumder',
   metaDescription:
     'Personal portfolio, Credly skills, IBM quantum badges, and academic research hub of Pranta Mazumder — DevSecOps Engineer and Cybersecurity Researcher.',
   keywords: [
