@@ -20,10 +20,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     try {
       const snapshot = await fetchPublicPortfolioSnapshot();
       setData(snapshot);
-      // Sync document title & meta description dynamically
-      if (snapshot.seo?.siteTitle) {
-        document.title = snapshot.seo.siteTitle;
-      }
+      // Keep browser tab title consistently set to Pranta Mazumder
+      document.title = 'Pranta Mazumder';
       if (snapshot.seo?.metaDescription) {
         const meta = document.querySelector('meta[name="description"]');
         if (meta) meta.setAttribute('content', snapshot.seo.metaDescription);
