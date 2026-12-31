@@ -1,0 +1,487 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerEmail() {
+      return isVerified() && request.auth.token.email == 'prantamazumder.gn@gmail.com';
+    }
+
+    function isAdmin() {
+      return isOwnerEmail() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidContentStatus(s) {
+      return s is string && (s == 'draft' || s == 'published' || s == 'archived');
+    }
+
+    function isPublishedDoc() {
+      return resource.data.status == 'published' && resource.data.isVisible == true;
+    }
+
+    function optStr(d, k, max) {
+      return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= max);
+    }
+
+    function optNum(d, k) {
+      return !(k in d) || d[k] == null || d[k] is number;
+    }
+
+    function optBool(d, k) {
+      return !(k in d) || d[k] is bool;
+    }
+
+    function optList(d, k, max) {
+      return !(k in d) || (
+        d[k] is list &&
+        d[k].size() <= max &&
+        (d[k].size() == 0 || d[k][0] is string)
+      );
+    }
+
+    function isValidBaseContent(d) {
+      return isValidContentStatus(d.status) &&
+        d.isVisible is bool &&
+        d.displayOrder is number &&
+        d.displayOrder >= -1000 && d.displayOrder <= 100000;
+    }
+
+    function isValidContactMessage(d) {
+      return d.keys().hasAll(['name', 'email', 'subject', 'message', 'status', 'createdAt']) &&
+        d.keys().hasOnly(['name', 'email', 'subject', 'message', 'status', 'createdAt']) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 120 &&
+        d.email is string && d.email.size() >= 3 && d.email.size() <= 180 &&
+        d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        d.subject is string && d.subject.size() >= 1 && d.subject.size() <= 200 &&
+        d.message is string && d.message.size() >= 5 && d.message.size() <= 4000 &&
+        d.status is string && (d.status == 'new' || d.status == 'read' || d.status == 'archived');
+    }
+
+    function isValidPublication(d) {
+      return d.keys().hasAll(['title', 'publicationType', 'status', 'isVisible', 'displayOrder', 'createdAt', 'updatedAt']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 300 &&
+        d.publicationType is string &&
+        d.publicationType in ['conference', 'journal', 'workshop', 'book_chapter', 'technical_report', 'preprint'] &&
+        optStr(d, 'abstract', 8000) &&
+        optStr(d, 'researchDomain', 160) &&
+        optStr(d, 'venueName', 300) &&
+        optStr(d, 'venueAcronym', 60) &&
+        optStr(d, 'conferenceLocation', 180) &&
+        optStr(d, 'conferenceDates', 120) &&
+        optStr(d, 'presentationType', 100) &&
+        optStr(d, 'proceedingsInfo', 300) &&
+        optStr(d, 'publisher', 200) &&
+        optStr(d, 'publicationDate', 40) &&
+        optStr(d, 'volume', 40) &&
+        optStr(d, 'issue', 40) &&
+        optStr(d, 'pages', 60) &&
+        optStr(d, 'doi', 160) &&
+        optStr(d, 'issnIsbn', 80) &&
+        optStr(d, 'indexing', 240) &&
+        optStr(d, 'publicationUrl', 600) &&
+        optStr(d, 'pdfUrl', 1000) &&
+        optStr(d, 'pdfStoragePath', 600) &&
+        optStr(d, 'supplementaryUrl', 1000) &&
+        optStr(d, 'coverImageUrl', 350000) &&
+        optStr(d, 'apaCitation', 1500) &&
+        optStr(d, 'ieeeCitation', 1500) &&
+        optStr(d, 'bibtex', 2500) &&
+        optStr(d, 'seoDescription', 320) &&
+        optStr(d, 'affiliations', 600) &&
+        optNum(d, 'publicationYear') &&
+        optBool(d, 'featured') &&
+        optBool(d, 'allowPublicPdfDownload') &&
+        optList(d, 'authors', 30) &&
+        optList(d, 'keywords', 30) &&
+        optList(d, 'relatedProjectIds', 20) &&
+        optList(d, 'relatedTopics', 20);
+    }
+
+    function isValidCredential(d) {
+      return d.keys().hasAll(['title', 'issuer', 'category', 'source', 'status', 'isVisible', 'displayOrder', 'createdAt', 'updatedAt']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 240 &&
+        d.issuer is string && d.issuer.size() <= 200 &&
+        d.category is string && d.category.size() <= 120 &&
+        d.source is string && d.source in ['credly', 'google_skills', 'google_developer', 'manual', 'others'] &&
+        optStr(d, 'issueDate', 40) &&
+        optStr(d, 'expirationDate', 40) &&
+        optStr(d, 'credentialId', 160) &&
+        optStr(d, 'verificationUrl', 600) &&
+        optStr(d, 'downloadUrl', 1000) &&
+        optStr(d, 'imageUrl', 350000) &&
+        optStr(d, 'storagePath', 600) &&
+        optStr(d, 'description', 1500) &&
+        optBool(d, 'verified') &&
+        optList(d, 'skills', 25) &&
+        optList(d, 'relatedProjectIds', 20);
+    }
+
+    function isValidSkill(d) {
+      return d.keys().hasAll(['name', 'category', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.name is string && d.name.size() <= 120 &&
+        d.category is string && d.category.size() <= 120 &&
+        optStr(d, 'description', 600) &&
+        optStr(d, 'kindNote', 80) &&
+        optStr(d, 'source', 40) &&
+        optStr(d, 'sourceUrl', 600) &&
+        optList(d, 'relatedCredentialIds', 20) &&
+        optList(d, 'relatedProjectIds', 20);
+    }
+
+    function isValidLearningPath(d) {
+      return d.keys().hasAll(['title', 'provider', 'progressStatus', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 240 &&
+        d.provider is string && d.provider.size() <= 160 &&
+        d.progressStatus is string && d.progressStatus in ['completed', 'in_progress', 'planned'] &&
+        optStr(d, 'startDate', 60) &&
+        optStr(d, 'completedDate', 60) &&
+        optStr(d, 'profileUrl', 600) &&
+        optStr(d, 'description', 1000);
+    }
+
+    function isValidResearchProject(d) {
+      return d.keys().hasAll(['title', 'projectStatus', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 300 &&
+        d.projectStatus is string && d.projectStatus in ['ongoing', 'completed', 'proposal', 'archived'] &&
+        optStr(d, 'subtitle', 300) &&
+        optStr(d, 'researchQuestion', 1000) &&
+        optStr(d, 'problemStatement', 2000) &&
+        optStr(d, 'methodology', 2500) &&
+        optStr(d, 'domain', 160) &&
+        optStr(d, 'diagramUrl', 350000) &&
+        optStr(d, 'documentationUrl', 600) &&
+        optStr(d, 'summary', 1500) &&
+        optList(d, 'concepts', 20) &&
+        optList(d, 'technologies', 25) &&
+        optList(d, 'relatedPublicationIds', 20);
+    }
+
+    function isValidProject(d) {
+      return d.keys().hasAll(['title', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 200 &&
+        optStr(d, 'summary', 800) &&
+        optStr(d, 'caseStudy', 5000) &&
+        optStr(d, 'projectStatus', 60) &&
+        optStr(d, 'thumbnailUrl', 350000) &&
+        optStr(d, 'githubUrl', 600) &&
+        optStr(d, 'liveDemoUrl', 600) &&
+        optStr(d, 'documentationUrl', 600) &&
+        optStr(d, 'category', 120) &&
+        optStr(d, 'projectYear', 20) &&
+        optBool(d, 'isWebDev') &&
+        optBool(d, 'featured') &&
+        optList(d, 'technologies', 25) &&
+        optList(d, 'galleryUrls', 12) &&
+        optList(d, 'relatedPublicationIds', 20);
+    }
+
+    function isValidPresentWork(d) {
+      return d.keys().hasAll(['title', 'description', 'category', 'workStatus', 'status', 'isVisible', 'displayOrder', 'createdAt', 'updatedAt']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 300 &&
+        d.description is string && d.description.size() <= 4000 &&
+        d.category is string && d.category in [
+          'Ongoing Research',
+          'Research & Development',
+          'Technical Projects',
+          'Web Development & Digital Creations',
+          'Professional Development',
+          'Upcoming Publications'
+        ] &&
+        d.workStatus is string && d.workStatus in [
+          'Researching',
+          'In Development',
+          'Experimenting',
+          'Learning',
+          'In Progress',
+          'Completed',
+          'On Hold',
+          'Upcoming',
+          'Planning',
+          'Designing',
+          'Testing',
+          'Maintaining'
+        ] &&
+        optStr(d, 'subtitle', 240) &&
+        optStr(d, 'startDate', 60) &&
+        optStr(d, 'lastUpdated', 60) &&
+        optStr(d, 'expectedCompletionDate', 60) &&
+        optStr(d, 'progressDescription', 2000) &&
+        optStr(d, 'currentMilestone', 300) &&
+        (!('progressPercentage' in d) || d.progressPercentage == null || (d.progressPercentage is number && d.progressPercentage >= 0 && d.progressPercentage <= 100)) &&
+        optStr(d, 'objectives', 4000) &&
+        optStr(d, 'methodology', 4000) &&
+        optStr(d, 'mathematicalFormulation', 4000) &&
+        optStr(d, 'evaluationNotes', 4000) &&
+        optStr(d, 'datasetInfo', 2000) &&
+        optStr(d, 'thumbnailUrl', 350000) &&
+        optStr(d, 'coverImageUrl', 350000) &&
+        optStr(d, 'diagramUrl', 350000) &&
+        optStr(d, 'videoUrl', 600) &&
+        optStr(d, 'githubUrl', 600) &&
+        optStr(d, 'demoUrl', 600) &&
+        optStr(d, 'documentationUrl', 600) &&
+        optStr(d, 'paperUrl', 600) &&
+        optBool(d, 'featured') &&
+        optList(d, 'researchDomains', 30) &&
+        optList(d, 'technologies', 30) &&
+        optList(d, 'screenshotUrls', 16) &&
+        optList(d, 'relatedPublicationIds', 20) &&
+        optList(d, 'relatedCredentialIds', 25) &&
+        optList(d, 'relatedProjectIds', 20);
+    }
+
+    function isValidEducation(d) {
+      return d.keys().hasAll(['degree', 'institution', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.degree is string && d.degree.size() <= 200 &&
+        d.institution is string && d.institution.size() <= 240 &&
+        optStr(d, 'period', 80) &&
+        optStr(d, 'result', 160) &&
+        optStr(d, 'state', 60) &&
+        optStr(d, 'description', 1000);
+    }
+
+    function isValidExperience(d) {
+      return d.keys().hasAll(['title', 'organization', 'kind', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 240 &&
+        d.organization is string && d.organization.size() <= 240 &&
+        d.kind is string && d.kind in ['conference', 'research', 'engineering', 'milestone', 'education'] &&
+        optStr(d, 'dateLabel', 100) &&
+        optStr(d, 'location', 160) &&
+        optStr(d, 'description', 1500) &&
+        optStr(d, 'url', 600);
+    }
+
+    function isValidAchievement(d) {
+      return d.keys().hasAll(['title', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.title is string && d.title.size() <= 240 &&
+        optStr(d, 'issuer', 200) &&
+        optStr(d, 'dateLabel', 80) &&
+        optStr(d, 'description', 1000) &&
+        optStr(d, 'url', 600);
+    }
+
+    function isValidSocialLink(d) {
+      return d.keys().hasAll(['platform', 'label', 'url', 'status', 'isVisible', 'displayOrder']) &&
+        isValidBaseContent(d) &&
+        d.platform is string && d.platform.size() <= 60 &&
+        d.label is string && d.label.size() <= 120 &&
+        d.url is string && d.url.size() <= 500 &&
+        optStr(d, 'handle', 120);
+    }
+
+    function isValidMedia(d) {
+      return d.keys().hasAll(['name', 'category', 'url', 'isPublic', 'createdAt']) &&
+        d.name is string && d.name.size() <= 240 &&
+        d.category is string && d.category in ['profile', 'certificate', 'badge', 'paper', 'project', 'diagram', 'cv', 'other'] &&
+        d.url is string && d.url.size() <= 350000 &&
+        d.isPublic is bool &&
+        optStr(d, 'storagePath', 600) &&
+        optStr(d, 'mimeType', 120) &&
+        optStr(d, 'altText', 240) &&
+        optNum(d, 'sizeBytes');
+    }
+
+    function isValidActivityLog(d) {
+      return d.keys().hasAll(['action', 'entity', 'summary', 'actorEmail', 'createdAt']) &&
+        d.keys().hasOnly(['action', 'entity', 'summary', 'actorEmail', 'createdAt']) &&
+        d.action is string && d.action.size() >= 1 && d.action.size() <= 80 &&
+        d.entity is string && d.entity.size() >= 1 && d.entity.size() <= 80 &&
+        d.summary is string && d.summary.size() >= 1 && d.summary.size() <= 400 &&
+        d.actorEmail is string && d.actorEmail.size() >= 3 && d.actorEmail.size() <= 180;
+    }
+
+    // Admin allowlist: read-only for admins; managed out-of-band via Firebase Console
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Public site configuration
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(settingId) &&
+        incoming().keys().hasAll(['id', 'data', 'updatedAt']) &&
+        incoming().id == settingId &&
+        incoming().data is map &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(settingId) &&
+        incoming().keys().hasAll(['id', 'data', 'updatedAt']) &&
+        incoming().id == existing().id &&
+        incoming().data is map &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    // Publications: unpublished drafts & restricted docs remain private
+    match /publications/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidPublication(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(id) && isValidPublication(incoming()) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /credentials/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidCredential(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(id) && isValidCredential(incoming()) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /skills/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidSkill(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidSkill(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /learningPaths/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidLearningPath(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidLearningPath(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /presentWorks/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidPresentWork(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(id) && isValidPresentWork(incoming()) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /researchProjects/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidResearchProject(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidResearchProject(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /projects/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidProject(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidProject(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /education/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidEducation(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidEducation(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /experience/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidExperience(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidExperience(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /achievements/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidAchievement(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidAchievement(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    match /socialLinks/{id} {
+      allow get: if isValidId(id) && (isPublishedDoc() || isAdmin());
+      allow list: if isPublishedDoc() || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidSocialLink(incoming());
+      allow update: if isAdmin() && isValidId(id) && isValidSocialLink(incoming());
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    // Contact messages: public create (strictly validated), strictly private to admin
+    match /contactMessages/{id} {
+      allow get: if isAdmin() && isValidId(id);
+      allow list: if isAdmin();
+      allow create: if isValidId(id) &&
+        isValidContactMessage(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(id) &&
+        isValidContactMessage(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    // Media library metadata
+    match /media/{id} {
+      allow get: if isValidId(id) && (resource.data.isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidMedia(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(id) && isValidMedia(incoming()) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(id);
+    }
+
+    // Admin audit trail: immutable
+    match /activityLogs/{id} {
+      allow get: if isAdmin() && isValidId(id);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(id) && isValidActivityLog(incoming()) &&
+        incoming().actorEmail == request.auth.token.email &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(id);
+    }
+  }
+}

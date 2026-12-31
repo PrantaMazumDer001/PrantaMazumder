@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /#/admin
+
+Sitemap: https://prantamazumder001.github.io/PrantaMazumDer/sitemap.xml

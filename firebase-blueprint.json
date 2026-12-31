@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Public site configuration documents (profile, appearance, seo).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "data": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "data", "updatedAt"]
+    },
+    "Publication": {
+      "title": "Publication",
+      "description": "Academic research publication metadata (conference, journal, workshop, book chapter, preprint, technical report).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 300 },
+        "publicationType": { "type": "string", "enum": ["conference", "journal", "workshop", "book_chapter", "technical_report", "preprint"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "abstract": { "type": "string", "maxLength": 8000 },
+        "doi": { "type": "string", "maxLength": 160 },
+        "publicationYear": { "type": "number" },
+        "venueName": { "type": "string", "maxLength": 300 },
+        "publisher": { "type": "string", "maxLength": 200 },
+        "researchDomain": { "type": "string", "maxLength": 160 },
+        "allowPublicPdfDownload": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "publicationType", "status", "isVisible", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Credential": {
+      "title": "Credential",
+      "description": "Earned certifications, verified digital badges, and uploaded certificates.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 240 },
+        "issuer": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "enum": ["credly", "google_skills", "manual"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "issuer", "category", "source", "status", "isVisible", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Technical expertise entry without fabricated proficiency scores.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["name", "category", "status", "isVisible", "displayOrder"]
+    },
+    "LearningPath": {
+      "title": "LearningPath",
+      "description": "Professional development learning activity distinct from completed certifications.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 240 },
+        "provider": { "type": "string", "maxLength": 160 },
+        "progressStatus": { "type": "string", "enum": ["completed", "in_progress", "planned"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["title", "provider", "progressStatus", "status", "isVisible", "displayOrder"]
+    },
+    "ResearchProject": {
+      "title": "ResearchProject",
+      "description": "Ongoing or completed research project distinct from published papers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 300 },
+        "projectStatus": { "type": "string", "enum": ["ongoing", "completed", "proposal", "archived"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["title", "projectStatus", "status", "isVisible", "displayOrder"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Featured engineering, cybersecurity, or web development project showcase.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "projectYear": { "type": "string", "maxLength": 20 },
+        "isWebDev": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["title", "status", "isVisible", "displayOrder"]
+    },
+    "PresentWork": {
+      "title": "PresentWork",
+      "description": "Ongoing research, R&D, technical projects, web development, learning, and upcoming publications.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 300 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Ongoing Research",
+            "Research & Development",
+            "Technical Projects",
+            "Web Development & Digital Creations",
+            "Professional Development",
+            "Upcoming Publications"
+          ]
+        },
+        "workStatus": {
+          "type": "string",
+          "enum": [
+            "Researching",
+            "In Development",
+            "Experimenting",
+            "Learning",
+            "In Progress",
+            "Completed",
+            "On Hold",
+            "Upcoming",
+            "Planning",
+            "Designing",
+            "Testing",
+            "Maintaining"
+          ]
+        },
+        "progressPercentage": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "workStatus", "status", "isVisible", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Education": {
+      "title": "Education",
+      "description": "Academic degree or institution record.",
+      "type": "object",
+      "properties": {
+        "degree": { "type": "string", "maxLength": 200 },
+        "institution": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["degree", "institution", "status", "isVisible", "displayOrder"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Professional milestone, conference participation, or work history.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 240 },
+        "organization": { "type": "string", "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["conference", "research", "engineering", "milestone", "education"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["title", "organization", "kind", "status", "isVisible", "displayOrder"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Verified honor, award, or recognition.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 240 },
+        "issuer": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["title", "status", "isVisible", "displayOrder"]
+    },
+    "SocialLink": {
+      "title": "SocialLink",
+      "description": "External verified social or contact channel link.",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "maxLength": 60 },
+        "label": { "type": "string", "maxLength": 120 },
+        "url": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["platform", "label", "url", "status", "isVisible", "displayOrder"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private contact inquiry submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "read", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded file metadata in Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "enum": ["profile", "certificate", "badge", "paper", "project", "diagram", "cv", "other"] },
+        "url": { "type": "string", "maxLength": 1200 },
+        "storagePath": { "type": "string", "maxLength": 600 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "url", "isPublic", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Admin-only immutable audit log entry.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 80 },
+        "entity": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entity", "summary", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "SiteSetting", "description": "Explicit admin allowlist documents." },
+    "/siteSettings/{settingId}": { "schema": "SiteSetting", "description": "Profile, appearance, and SEO configuration." },
+    "/publications/{id}": { "schema": "Publication", "description": "Academic papers and publications." },
+    "/credentials/{id}": { "schema": "Credential", "description": "Verified certificates and digital badges." },
+    "/skills/{id}": { "schema": "Skill", "description": "Technical expertise records." },
+    "/learningPaths/{id}": { "schema": "LearningPath", "description": "Completed and in-progress learning paths." },
+    "/presentWorks/{id}": { "schema": "PresentWork", "description": "Currently exploring and building showcase records." },
+    "/researchProjects/{id}": { "schema": "ResearchProject", "description": "Ongoing research projects." },
+    "/projects/{id}": { "schema": "Project", "description": "Featured portfolio and web development projects." },
+    "/education/{id}": { "schema": "Education", "description": "Education timeline records." },
+    "/experience/{id}": { "schema": "Experience", "description": "Professional and conference milestones." },
+    "/achievements/{id}": { "schema": "Achievement", "description": "Verified achievements and honors." },
+    "/socialLinks/{id}": { "schema": "SocialLink", "description": "Public contact and social links." },
+    "/contactMessages/{id}": { "schema": "ContactMessage", "description": "Private visitor contact submissions." },
+    "/media/{id}": { "schema": "MediaAsset", "description": "Media library metadata." },
+    "/activityLogs/{id}": { "schema": "ActivityLog", "description": "Immutable admin audit trail." }
+  }
+}

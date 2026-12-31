@@ -1,0 +1,6 @@
+{
+  "name": "Pranta Mazumder — Portfolio & Research Hub",
+  "description": "Personal portfolio, cybersecurity research publication repository, credential showcase, and private Firebase admin CMS for Pranta Mazumder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
